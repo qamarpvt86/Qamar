@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaikh Qamar Abbas — Frontend & Web Application Developer</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Ambient Cursor Glow Spotlight -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Sleek Minimal Preloader -->
+  <div id="preloader">
+    <div class="loader-content">
+      <div class="loader-spinner">
+        <svg viewBox="0 0 50 50">
+          <circle class="spinner-bg" cx="25" cy="25" r="20" fill="none" stroke-width="2" />
+          <circle class="spinner-bar" id="spinner-bar" cx="25" cy="25" r="20" fill="none" stroke-width="2" />
+        </svg>
+      </div>
+      <div class="loader-info">
+        <span class="loader-percent" id="loader-percent">0%</span>
+        <span class="loader-status" id="loader-status">INITIALIZING FRAMES</span>
+      </div>
+      <div class="loader-track">
+        <div class="loader-progress" id="loader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container header-container">
+      <!-- Left Brand / Monogram -->
+      <a href="#hero" class="nav-brand" aria-label="Shaikh Qamar Abbas Home">
+        <span class="brand-monogram">QA</span>
+        <div class="brand-text-block">
+          <span class="brand-name">SHAIKH QAMAR ABBAS</span>
+          <span class="brand-sub">FRONTEND • MUMBAI</span>
+        </div>
+      </a>
+
+      <!-- Center Desktop Nav Links (Pill Bar) -->
+      <nav class="nav-pill-menu" aria-label="Main Navigation">
+        <ul class="nav-menu-list">
+          <li><a href="#hero" class="nav-link active" data-nav="hero">Overview</a></li>
+          <li><a href="#projects" class="nav-link" data-nav="projects">Projects</a></li>
+          <li><a href="#about" class="nav-link" data-nav="about">About & Skills</a></li>
+          <li><a href="#contact" class="nav-link" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Actions: Status Badge & CTA Button -->
+      <div class="header-right-actions">
+        <a href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-btn"
+          title="View Resume PDF">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span>RESUME</span>
+          <span class="sparkle">↗</span>
+        </a>
+        <div class="nav-status-pill" title="Available for freelance & full-time roles">
+          <span class="pulse-dot"></span>
+          <span class="status-label">AVAILABLE FOR WORK</span>
+        </div>
+        <a href="#contact" class="nav-cta-btn">
+          <span>LET'S TALK</span>
+          <span class="cta-arrow">⟶</span>
+        </a>
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-nav-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <ul class="mobile-nav-list">
+          <li><a href="#hero" class="mobile-nav-link" data-mobile-nav="hero"><span class="link-num">01</span>
+              OVERVIEW</a></li>
+          <li><a href="#projects" class="mobile-nav-link" data-mobile-nav="projects"><span class="link-num">02</span>
+              SELECTED PROJECTS</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-mobile-nav="about"><span class="link-num">03</span> ABOUT &
+              SKILLS</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-mobile-nav="contact"><span class="link-num">04</span> GET
+              IN TOUCH</a></li>
+          <li><a href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer"
+              class="mobile-nav-link mobile-resume-link"><span class="link-num">05</span>
+              RESUME / CV (PDF) ↗</a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+          <div class="mobile-contact-quick">
+            <a href="mailto:qamarpvt86@gmail.com" class="mobile-quick-link">qamarpvt86@gmail.com</a>
+            <a href="https://wa.me/919004802391" target="_blank" rel="noopener noreferrer"
+              class="mobile-quick-link whatsapp-color">WhatsApp: +91 9004802391</a>
+          </div>
+          <p class="mobile-location-tag">Mumbai, India • Available Worldwide</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Foreground Scrollable Portfolio Content -->
+  <main id="content-overlay">
+
+    <!-- HERO SCROLL TRACK & STICKY RUNWAY -->
+    <div id="hero-scroll-track" class="hero-scroll-track">
+      <div class="hero-sticky-container">
+        <!-- Canvas Background for Frame Scroll Animation -->
+        <div id="canvas-container">
+          <canvas id="scroll-canvas"></canvas>
+          <div class="canvas-vignette"></div>
+          <div class="canvas-bottom-fade"></div>
+        </div>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+          <!-- Huge Backdrop Typography (Behind Center Subject) -->
+          <div class="hero-bg-text-wrapper" aria-hidden="true">
+            <h1 class="hero-bg-text">FRONTEND</h1>
+          </div>
+
+          <div class="container hero-container">
+            <!-- Hero Left Info -->
+            <div class="hero-left">
+              <p class="hero-greeting">Hello, I'm</p>
+              <h2 class="hero-name">
+                <span class="name-part">SHAIKH</span>
+                <span class="name-part">QAMAR ABBAS</span>
+              </h2>
+              <h3 class="hero-title">Frontend &amp; Web Application Developer • Mumbai, India</h3>
+              <p class="hero-description">
+                I engineer fast, interactive React &amp; modern web interfaces and manage complete end-to-end production
+                websites built for real business growth.
+              </p>
+              <div class="hero-actions-row">
+                <div class="hero-badge">
+                  <span class="badge-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="2" y1="12" x2="22" y2="12"></line>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                      </path>
+                    </svg>
+                  </span>
+                  <span class="badge-text">AVAILABLE FOR FREELANCE &amp; FULL-TIME ROLES</span>
+                </div>
+
+                <a href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-btn"
+                  title="View or Download Resume (PDF)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>DOWNLOAD CV</span>
+                  <span class="cv-arrow">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Hero Center Space: Reserved for the 3D Animated Subject -->
+            <div class="hero-center-spacer" aria-hidden="true"></div>
+
+            <!-- Hero Right Stats & Vision -->
+            <div class="hero-right">
+              <div class="hero-callout">
+                <span class="callout-sparkle">✦</span>
+                <p class="callout-text">Building responsive interfaces and keeping live business websites running smoothly.
+                </p>
+              </div>
+
+              <div class="hero-stats">
+                <div class="stat-card">
+                  <span class="stat-num">10+</span>
+                  <span class="stat-label">LIVE PRODUCTION<br>SITES</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-num">1+ Yr</span>
+                  <span class="stat-label">INDUSTRY &amp;<br>AGENCY EXP</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-num">100%</span>
+                  <span class="stat-label">UPTIME &amp; BUG<br>RESOLUTION</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-num">3+</span>
+                  <span class="stat-label">END-TO-END<br>WEB BUILDS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtle Scroll Indicator -->
+          <div id="scroll-indicator">
+            <div class="mouse-icon">
+              <div class="wheel"></div>
+            </div>
+            <span class="scroll-label">SCROLL TO EXPLORE</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SELECTED PROJECTS SECTION -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <!-- Section Header Bar -->
+        <div class="section-header-bar">
+          <h2 class="section-title">SELECTED PROJECTS</h2>
+          <div class="header-divider-line"></div>
+          <!-- Project Category Filter Pills -->
+          <div class="project-filter-group">
+            <button class="filter-pill active" data-filter="all">ALL</button>
+            <button class="filter-pill" data-filter="ecommerce">E-COMMERCE</button>
+            <button class="filter-pill" data-filter="leadgen">LEAD-GEN &amp; B2B</button>
+            <button class="filter-pill" data-filter="production">PRODUCTION</button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (2x2 Responsive Grid) -->
+        <div class="projects-grid">
+          <!-- Project 01: Tuba Fragrances -->
+          <article class="project-card" data-project-index="0" data-category="ecommerce production" tabindex="0"
+            role="group" aria-label="View Tuba Fragrances project details">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="browser-dots">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <div class="browser-address-bar">
+                  <span class="browser-lock">🔒</span>
+                  <span class="browser-url">tubafragrances.com</span>
+                </div>
+              </div>
+              <div class="browser-content">
+                <img src="/projects/tuba.jpg" alt="Tuba Fragrances Storefront" class="project-img aspect-video"
+                  loading="lazy">
+              </div>
+            </div>
+            <div class="project-footer">
+              <span class="project-num">01</span>
+              <div class="project-info">
+                <h3 class="project-title">TUBA FRAGRANCES</h3>
+                <p class="project-category">E-COMMERCE • CUSTOM UI/CSS • PRODUCTION</p>
+                <p class="project-description">Built and maintain a mobile-first fragrance e-commerce storefront
+                  featuring custom category architecture (Branded Attar, Gift Sets, Under ₹500), multi-size variant
+                  logic (3ml, 6ml, 8ml), and streamlined checkout UX.</p>
+                <div class="project-card-actions">
+                  <a class="project-live-btn" href="https://tubafragrances.com" target="_blank"
+                    rel="noopener noreferrer" aria-label="Visit Tuba Fragrances live website">
+                    <span>Visit Live Site ↗</span>
+                  </a>
+                </div>
+              </div>
+              <span class="project-arrow">⟶</span>
+            </div>
+          </article>
+
+          <!-- Project 02: Eduzy Admissions Platform -->
+          <article class="project-card" data-project-index="1" data-category="leadgen" tabindex="0" role="group"
+            aria-label="View Eduzy Admissions Platform project details">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="browser-dots">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <div class="browser-address-bar">
+                  <span class="browser-lock">🔒</span>
+                  <span class="browser-url">shop.eduzy.in</span>
+                </div>
+              </div>
+              <div class="browser-content">
+                <img src="/projects/eduzy.jpg" alt="Eduzy Admissions Platform" class="project-img aspect-video"
+                  loading="lazy">
+              </div>
+            </div>
+            <div class="project-footer">
+              <span class="project-num">02</span>
+              <div class="project-info">
+                <h3 class="project-title">EDUZY ADMISSIONS PLATFORM</h3>
+                <p class="project-category">EDTECH • CONVERSION UI • LEAD GENERATION</p>
+                <p class="project-description">Engineered a high-trust admission advisory platform for Indian and abroad
+                  counselling. Structured multi-path course navigation across 15+ tracks, sticky counselling triggers,
+                  and frictionless student lead capture flows.</p>
+                <div class="project-card-actions">
+                  <a class="project-live-btn" href="https://shop.eduzy.in" target="_blank" rel="noopener noreferrer"
+                    aria-label="Visit Eduzy live website">
+                    <span>Visit Live Site ↗</span>
+                  </a>
+                </div>
+              </div>
+              <span class="project-arrow">⟶</span>
+            </div>
+          </article>
+
+          <!-- Project 03: Orchids Care Storefront -->
+          <article class="project-card" data-project-index="2" data-category="ecommerce leadgen" tabindex="0"
+            role="group" aria-label="View Orchids Care Storefront project details">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="browser-dots">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <div class="browser-address-bar">
+                  <span class="browser-lock">🔒</span>
+                  <span class="browser-url">getorchidscare.com</span>
+                </div>
+              </div>
+              <div class="browser-content">
+                <img src="/projects/orchidscare.jpg" alt="Orchids Care Storefront" class="project-img aspect-video"
+                  loading="lazy">
+              </div>
+            </div>
+            <div class="project-footer">
+              <span class="project-num">03</span>
+              <div class="project-info">
+                <h3 class="project-title">ORCHIDS CARE STOREFRONT</h3>
+                <p class="project-category">B2B CATALOG • MODERN UI • E-COMMERCE</p>
+                <p class="project-description">Developed a structured product catalog and storefront for commercial air
+                  and washroom automation systems. Built multi-category product filtering, quick-connect inquiry
+                  triggers, and trust-focused conversion blocks.</p>
+                <div class="project-card-actions">
+                  <a class="project-live-btn" href="https://getorchidscare.com" target="_blank"
+                    rel="noopener noreferrer" aria-label="Visit Orchids Care live website">
+                    <span>Visit Live Site ↗</span>
+                  </a>
+                </div>
+              </div>
+              <span class="project-arrow">⟶</span>
+            </div>
+          </article>
+
+          <!-- Project 04: Orchids International Portal -->
+          <article class="project-card" data-project-index="3" data-category="production leadgen" tabindex="0"
+            role="group" aria-label="View Orchids International Portal project details">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="browser-dots">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <div class="browser-address-bar">
+                  <span class="browser-lock">🔒</span>
+                  <span class="browser-url">orchids.net.in</span>
+                </div>
+              </div>
+              <div class="browser-content">
+                <img src="/projects/orchidsnet.jpg" alt="Orchids International Portal" class="project-img aspect-video"
+                  loading="lazy">
+              </div>
+            </div>
+            <div class="project-footer">
+              <span class="project-num">04</span>
+              <div class="project-info">
+                <h3 class="project-title">ORCHIDS INTERNATIONAL PORTAL</h3>
+                <p class="project-category">LIVE PRODUCTION • FORM DEBUGGING • MAINTENANCE</p>
+                <p class="project-description">Ongoing technical operations, quick-enquiry form debugging, floating
+                  WhatsApp/call lead integrations, and zero-downtime production maintenance for a live B2B industrial
+                  equipment catalog.</p>
+                <div class="project-card-actions">
+                  <a class="project-live-btn" href="https://orchids.net.in" target="_blank" rel="noopener noreferrer"
+                    aria-label="Visit Orchids International live website">
+                    <span>Visit Live Site ↗</span>
+                  </a>
+                </div>
+              </div>
+              <span class="project-arrow">⟶</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO SECTION: EXPERIENCE, TECH STACK & SERVICES -->
+    <section class="section bento-section" id="about">
+      <div class="container">
+        <div class="bento-grid">
+
+          <div class="bento-card card-experience">
+            <h2 class="column-heading">REAL-WORLD EXPERIENCE</h2>
+            <div class="experience-entry">
+              <span class="subsection-tag">INDUSTRY &amp; AGENCY EXPERIENCE</span>
+              <h3 class="experience-title">Web Developer &amp; Technical Support</h3>
+              <p class="experience-company">Gidsstek <span>• Kurla, Mumbai</span></p>
+              <ul class="experience-list">
+                <li>Engineer UI updates and maintain live client web applications in production.</li>
+                <li>Diagnose and resolve critical frontend, PHP, and JavaScript bugs with zero downtime.</li>
+                <li>Optimize site performance, responsiveness, and cross-browser stability.</li>
+              </ul>
+            </div>
+            <div class="experience-entry experience-entry-freelance">
+              <span class="subsection-tag">INDEPENDENT CLIENT WORK</span>
+              <h3 class="experience-title">Freelance Web Developer</h3>
+              <ul class="experience-list">
+                <li>End-to-end custom website builds, interactive frontend interfaces, and e-commerce storefront setups.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bento-card card-stack-education">
+            <h2 class="column-heading">CORE TECH STACK &amp; EDUCATION</h2>
+            <div class="stack-group">
+              <h3 class="stack-group-title">FRONTEND CORE</h3>
+              <div class="skills-tag-cloud">
+                <span class="skill-tag" data-skill="html-css">HTML5</span>
+                <span class="skill-tag" data-skill="html-css">CSS3</span>
+                <span class="skill-tag" data-skill="javascript">JAVASCRIPT (ES6+)</span>
+                <span class="skill-tag" data-skill="react">REACT</span>
+                <span class="skill-tag" data-skill="tailwind-css">TAILWIND CSS</span>
+                <span class="skill-tag" data-skill="vite">VITE</span>
+                <span class="skill-tag" data-skill="canvas">HTML5 CANVAS</span>
+              </div>
+            </div>
+            <div class="stack-group">
+              <h3 class="stack-group-title">WEB &amp; BACKEND FOUNDATIONS</h3>
+              <div class="skills-tag-cloud">
+                <span class="skill-tag" data-skill="php">PHP</span>
+                <span class="skill-tag" data-skill="rest-apis">REST APIs</span>
+                <span class="skill-tag" data-skill="node-js">NODE.JS (BASICS)</span>
+                <span class="skill-tag" data-skill="ecommerce">E-COMMERCE SYSTEMS</span>
+              </div>
+            </div>
+            <div class="stack-group">
+              <h3 class="stack-group-title">TOOLS &amp; DEPLOYMENT</h3>
+              <div class="skills-tag-cloud">
+                <span class="skill-tag" data-skill="git">GIT</span>
+                <span class="skill-tag" data-skill="git">GITHUB</span>
+                <span class="skill-tag" data-skill="vercel">VERCEL</span>
+                <span class="skill-tag" data-skill="vscode">VS CODE</span>
+              </div>
+            </div>
+
+            <div class="subsection-block education-card-wrapper">
+              <div class="edu-title-row">
+                <span class="edu-book-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                </span>
+                <span class="edu-heading">Education</span>
+              </div>
+              <div class="edu-body">
+                <span class="edu-glow-node"></span>
+                <div class="edu-details">
+                  <h3 class="edu-degree-text">BCA Graduate</h3>
+                  <p class="edu-subtitle-text">Yashwantrao Chavan University, Nashik</p>
+                  <div class="edu-date-badge"><span>DECEMBER 2024</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="resume-download-card">
+              <div class="resume-info">
+                <span class="resume-doc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </span>
+                <div class="resume-text">
+                  <h4 class="resume-title">Shaikh Qamar Abbas — Resume</h4>
+                  <p class="resume-meta">PDF • Updated 2026</p>
+                </div>
+              </div>
+              <a href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-action-btn"
+                download="Shaikh_Qamar_Abbas_Resume.pdf">
+                <span>DOWNLOAD RESUME</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="bento-card card-services">
+            <div class="services-glow"></div>
+            <h2 class="column-heading">WHAT I BUILD &amp; FIX</h2>
+            <ol class="service-list">
+              <li><span class="service-number">01.</span><span>High-Converting Frontend &amp; Interactive Web Apps <span
+                    class="service-detail">(React + Tailwind)</span></span></li>
+              <li><span class="service-number">02.</span><span>End-to-End Business &amp; E-Commerce Storefronts</span>
+              </li>
+              <li><span class="service-number">03.</span><span>Production Bug Fixing, UI Overhauls &amp; Speed
+                  Optimization</span></li>
+            </ol>
+            <a class="services-cta" href="#contact">Discuss Your Project <span aria-hidden="true">→</span></a>
+          </div>
+
+          <!-- Education markup follows directly after the stack. -->
+          <!--
+            <div class="subsection-block education-card-wrapper">
+              <div class="edu-title-row">
+                <span class="edu-book-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                </span>
+                <span class="edu-heading">Education</span>
+              </div>
+              <div class="edu-body">
+                <div class="edu-marker-track">
+                  <span class="edu-glow-node"></span>
+                  <span class="edu-vertical-rail"></span>
+                </div>
+                <div class="edu-details">
+                  <h3 class="edu-degree-text">Bachelor of Computer Applications <span class="edu-acronym">(BCA)</span></h3>
+                  <p class="edu-subtitle-text">Focused on Web Development & Software Fundamentals</p>
+                  <div class="edu-date-badge">
+                    <span>Graduated: December 2024</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            Resume Download Block
+            <div class="resume-download-card">
+              <div class="resume-info">
+                <span class="resume-doc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </span>
+                <div class="resume-text">
+                  <h4 class="resume-title">Shaikh Qamar Abbas — Resume</h4>
+                  <p class="resume-meta">PDF • 143 KB • Updated 2026</p>
+                </div>
+              </div>
+              <a href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-action-btn" download="Shaikh_Qamar_Abbas_Resume.pdf">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>DOWNLOAD RESUME</span>
+              </a>
+            </div>
+
+            Core Tech Stack
+            <div class="subsection-block">
+              <span class="subsection-tag">CORE TECH STACK</span>
+              <div class="skills-tag-cloud">
+                <span class="skill-tag" data-skill="react">REACT</span>
+                <span class="skill-tag" data-skill="tailwind-css">TAILWIND CSS</span>
+                <span class="skill-tag" data-skill="javascript">JAVASCRIPT</span>
+                <span class="skill-tag" data-skill="next-js">NEXT.JS</span>
+                <span class="skill-tag" data-skill="node-js">NODE.JS</span>
+                <span class="skill-tag" data-skill="ai-tools">AI TOOLS</span>
+                <span class="skill-tag" data-skill="html-css">HTML / CSS</span>
+                <span class="skill-tag" data-skill="git">GIT & GITHUB</span>
+                <span class="skill-tag" data-skill="rest-apis">REST APIS</span>
+                <span class="skill-tag" data-skill="ui-ux-design">UI/UX DESIGN</span>
+                <span class="skill-tag" data-skill="gsap-animation">GSAP ANIMATION</span>
+              </div>
+            </div>
+          </div>
+
+          Bento Column 2: Work Process
+          <div class="bento-card card-work-process">
+            <h2 class="column-heading">WORK PROCESS</h2>
+
+            <div class="process-stepper">
+              Step 01
+              <div class="process-step">
+                <div class="step-marker">
+                  <div class="marker-circle">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </div>
+                  <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                  <div class="step-header">
+                    <span class="step-num">01</span>
+                    <h3 class="step-title">DISCOVER</h3>
+                  </div>
+                  <p class="step-desc">Understanding goals, audience, and project requirements.</p>
+                </div>
+              </div>
+
+              Step 02
+              <div class="process-step">
+                <div class="step-marker">
+                  <div class="marker-circle">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 18h6"></path>
+                      <path d="M10 22h4"></path>
+                      <path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z"></path>
+                    </svg>
+                  </div>
+                  <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                  <div class="step-header">
+                    <span class="step-num">02</span>
+                    <h3 class="step-title">IDEATE</h3>
+                  </div>
+                  <p class="step-desc">Planning, wireframing, and creating the right architecture.</p>
+                </div>
+              </div>
+
+              Step 03
+              <div class="process-step">
+                <div class="step-marker">
+                  <div class="marker-circle">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                  </div>
+                  <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                  <div class="step-header">
+                    <span class="step-num">03</span>
+                    <h3 class="step-title">DESIGN</h3>
+                  </div>
+                  <p class="step-desc">Crafting responsive, user-friendly UI with modern polish.</p>
+                </div>
+              </div>
+
+              Step 04
+              <div class="process-step">
+                <div class="step-marker">
+                  <div class="marker-circle">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                  </div>
+                  <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                  <div class="step-header">
+                    <span class="step-num">04</span>
+                    <h3 class="step-title">DEVELOP</h3>
+                  </div>
+                  <p class="step-desc">Building fast, clean, and scalable code with React & AI tools.</p>
+                </div>
+              </div>
+
+              Step 05
+              <div class="process-step">
+                <div class="step-marker">
+                  <div class="marker-circle">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </div>
+                </div>
+                <div class="step-content">
+                  <div class="step-header">
+                    <span class="step-num">05</span>
+                    <h3 class="step-title">DELIVER</h3>
+                  </div>
+                  <p class="step-desc">Testing, optimizing for 100% speed, and deploying with perfection.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          Bento Column 3: Philosophy / Quote Card
+          <div class="bento-card card-quote-crimson">
+            <div class="quote-glow"></div>
+            <div class="quote-symbol">“</div>
+            <blockquote class="quote-text">
+              My approach combines clean code principles with a keen eye for design — great software should be as
+              delightful to use as it is robust under the hood.
+            </blockquote>
+            <div class="signature-wrapper">
+              <span class="signature-text">Qamar Abbas</span>
+            </div>
+            <div class="quote-footer">
+              <p class="footer-tagline">
+                LET'S CREATE SOMETHING GREAT TOGETHER. <span class="sparkle-red">✦</span>
+              </p>
+            </div>
+          </div>
+
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LET'S CONNECT / CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-container-unified">
+        <!-- Contact Left / Details -->
+        <div class="contact-left-col">
+          <div class="contact-badge-pill">
+            <span class="sparkle-red">✦</span>
+            <span>LET'S CONNECT</span>
+            <span class="sparkle-red">✦</span>
+          </div>
+          <h2 class="contact-heading">
+            GET IN TOUCH
+          </h2>
+          <p class="contact-desc">
+            Have a project in mind or want to collaborate? Feel free to reach out. I'm always open to discussing new
+            opportunities and creative ideas.
+          </p>
+
+          <div class="contact-details-box">
+            <h3 class="contact-subhead">CONTACT DETAILS</h3>
+            <ul class="contact-list">
+              <!-- Email -->
+              <li class="contact-item">
+                <a href="mailto:qamarpvt86@gmail.com" class="contact-link" title="Click to email or copy">
+                  <span class="contact-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </span>
+                  <div class="contact-info-block">
+                    <span class="contact-info-label">EMAIL</span>
+                    <span class="contact-text">qamarpvt86@gmail.com</span>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Phone -->
+              <li class="contact-item">
+                <a href="tel:+919004802391" class="contact-link">
+                  <span class="contact-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                      </path>
+                    </svg>
+                  </span>
+                  <div class="contact-info-block">
+                    <span class="contact-info-label">PHONE</span>
+                    <span class="contact-text">+91 9004802391</span>
+                  </div>
+                </a>
+              </li>
+
+              <!-- WhatsApp -->
+              <li class="contact-item">
+                <a href="https://wa.me/919004802391" target="_blank" rel="noopener noreferrer"
+                  class="contact-link whatsapp-link">
+                  <span class="contact-icon whatsapp-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.32C9.37 7.32 9.11 7.38 8.88 7.63C8.66 7.89 8.04 8.47 8.04 9.65C8.04 10.83 8.9 11.97 9.02 12.13C9.14 12.3 10.71 14.72 13.13 15.76C13.7 16.01 14.15 16.16 14.5 16.27C15.08 16.46 15.6 16.43 16.02 16.37C16.49 16.3 17.46 15.78 17.66 15.21C17.86 14.64 17.86 14.15 17.8 14.05C17.74 13.95 17.58 13.89 17.34 13.77C17.11 13.65 15.96 13.08 15.75 13.01C15.54 12.93 15.38 12.89 15.22 13.13C15.06 13.37 14.6 13.95 14.46 14.11C14.32 14.27 14.18 14.29 13.95 14.17C13.71 14.05 12.95 13.81 12.05 13.01C11.35 12.38 10.87 11.61 10.73 11.38C10.6 11.14 10.72 11.01 10.84 10.89C10.94 10.78 11.07 10.61 11.19 10.47C11.31 10.33 11.35 10.23 11.43 10.07C11.51 9.91 11.47 9.77 11.41 9.65C11.35 9.53 10.89 8.4 10.7 7.93C10.51 7.47 10.32 7.53 10.18 7.52C10.04 7.52 9.88 7.51 9.72 7.51C9.56 7.51 9.3 7.57 9.53 7.32Z" />
+                    </svg>
+                  </span>
+                  <div class="contact-info-block">
+                    <span class="contact-info-label">WHATSAPP</span>
+                    <span class="contact-text">+91 9004802391</span>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Location -->
+              <li class="contact-item">
+                <div class="contact-link static-item">
+                  <span class="contact-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </span>
+                  <div class="contact-info-block">
+                    <span class="contact-info-label">LOCATION</span>
+                    <span class="contact-text">Mumbai, India</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Contact Right / Interactive Message Form -->
+        <div class="contact-right-col">
+          <div class="contact-form-card">
+            <h3 class="form-title">SEND A MESSAGE</h3>
+            <p class="form-subtitle">Fill in the details below and I will get back to you within 24 hours.</p>
+
+            <form id="contact-page-form" class="direct-contact-form">
+              <div class="form-field-group">
+                <label for="form-name">YOUR NAME</label>
+                <input type="text" id="form-name" placeholder="John Doe" required />
+              </div>
+
+              <div class="form-field-group">
+                <label for="form-email">EMAIL ADDRESS</label>
+                <input type="email" id="form-email" placeholder="john@example.com" required />
+              </div>
+
+              <div class="form-field-group">
+                <label for="form-message">MESSAGE</label>
+                <textarea id="form-message" rows="4" placeholder="Tell me about your project..." required></textarea>
+              </div>
+
+              <button type="submit" class="submit-message-btn" id="send-msg-btn">
+                <span>SEND MESSAGE</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+      <!-- Animated Marquee Divider -->
+      <div class="footer-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item">SHAIKH QAMAR ABBAS <span class="sparkle-red">✦</span> FRONTEND & WEB APPLICATION
+            DEVELOPER <span class="sparkle-red">✦</span> MUMBAI, INDIA <span class="sparkle-red">✦</span> REACT & MODERN
+            WEB APPS
+            <span class="sparkle-red">✦</span> AVAILABLE WORLDWIDE <span class="sparkle-red">✦</span></span>
+          <span class="marquee-item">SHAIKH QAMAR ABBAS <span class="sparkle-red">✦</span> FRONTEND & WEB APPLICATION
+            DEVELOPER <span class="sparkle-red">✦</span> MUMBAI, INDIA <span class="sparkle-red">✦</span> REACT & MODERN
+            WEB APPS
+            <span class="sparkle-red">✦</span> AVAILABLE WORLDWIDE <span class="sparkle-red">✦</span></span>
+        </div>
+      </div>
+
+      <div class="container footer-container">
+        <!-- Footer Main Grid -->
+        <div class="footer-grid">
+          <!-- Column 1: Brand & Status -->
+          <div class="footer-col footer-col-brand">
+            <h3 class="footer-brand-title">SHAIKH QAMAR ABBAS</h3>
+            <p class="footer-brand-tagline">
+              Frontend &amp; Web Application Developer in Mumbai, engineering fast interfaces and dependable end-to-end
+              production websites.
+            </p>
+            <div class="footer-status-pill">
+              <span class="pulse-dot"></span>
+              <span class="status-txt">OPEN FOR NEW PROJECTS & COLLABORATIONS</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Navigation -->
+          <div class="footer-col footer-col-nav">
+            <h4 class="footer-heading">NAVIGATION</h4>
+            <ul class="footer-links">
+              <li><a href="#hero" class="footer-link"><span class="link-idx">01</span> Overview</a></li>
+              <li><a href="#projects" class="footer-link"><span class="link-idx">02</span> Selected Projects</a></li>
+              <li><a href="#about" class="footer-link"><span class="link-idx">03</span> About & Education</a></li>
+              <li><a href="#contact" class="footer-link"><span class="link-idx">04</span> Get in Touch</a></li>
+              <li><a href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="footer-link"><span
+                    class="link-idx">05</span> Resume / CV (PDF) <span class="link-arrow">↗</span></a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Socials -->
+          <div class="footer-col footer-col-social">
+            <h4 class="footer-heading">CONNECT</h4>
+            <ul class="footer-links">
+              <li><a href="mailto:qamarpvt86@gmail.com" class="footer-link">Email <span class="link-arrow">↗</span></a>
+              </li>
+              <li><a href="https://wa.me/919004802391" target="_blank" rel="noopener noreferrer"
+                  class="footer-link">WhatsApp <span class="link-arrow">↗</span></a></li>
+              <li><a href="tel:+919004802391" class="footer-link">Phone <span class="link-arrow">↗</span></a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Location & Live Local Clock -->
+          <div class="footer-col footer-col-time">
+            <h4 class="footer-heading">LOCAL TIME</h4>
+            <div class="local-time-card">
+              <span class="time-city">MUMBAI, INDIA</span>
+              <span class="time-display" id="footer-live-time">--:--:-- IST</span>
+              <span class="time-zone">IST • UTC+5:30</span>
+            </div>
+            <p class="footer-note">Delivering high-impact solutions for clients worldwide across all time zones.</p>
+          </div>
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom-bar">
+          <p class="footer-copyright">
+            © 2026 SHAIKH QAMAR ABBAS. ALL RIGHTS RESERVED.
+          </p>
+          <p class="footer-credits">
+            FRONTEND ENGINEERING • END-TO-END WEB DEVELOPMENT
+          </p>
+          <a href="#hero" class="footer-scroll-top">
+            <span>BACK TO TOP</span>
+            <span class="top-arrow">↑</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Project Case Study Modal -->
+  <div id="project-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      <div class="modal-header">
+        <span class="modal-num" id="modal-num">01</span>
+        <div>
+          <h3 class="modal-title" id="modal-title">TUBA FRAGRANCES</h3>
+          <p class="modal-category" id="modal-category">E-COMMERCE • CUSTOM UI/CSS • PRODUCTION</p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description" id="modal-description"></p>
+        <div class="modal-tags" id="modal-tags"></div>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="modal-live-link">VISIT LIVE
+          SITE ↗</a>
+        <a href="#contact" class="modal-cta" id="modal-cta-btn">DISCUSS SIMILAR PROJECT ⟶</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Quick Connect Button -->
+  <a href="https://wa.me/919004802391" target="_blank" rel="noopener noreferrer" class="whatsapp-floating-btn"
+    title="Chat directly on WhatsApp" aria-label="Chat on WhatsApp">
+    <span class="whatsapp-float-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.32C9.37 7.32 9.11 7.38 8.88 7.63C8.66 7.89 8.04 8.47 8.04 9.65C8.04 10.83 8.9 11.97 9.02 12.13C9.14 12.3 10.71 14.72 13.13 15.76C13.7 16.01 14.15 16.16 14.5 16.27C15.08 16.46 15.6 16.43 16.02 16.37C16.49 16.3 17.46 15.78 17.66 15.21C17.86 14.64 17.86 14.15 17.8 14.05C17.74 13.95 17.58 13.89 17.34 13.77C17.11 13.65 15.96 13.08 15.75 13.01C15.54 12.93 15.38 12.89 15.22 13.13C15.06 13.37 14.6 13.95 14.46 14.11C14.32 14.27 14.18 14.29 13.95 14.17C13.71 14.05 12.95 13.81 12.05 13.01C11.35 12.38 10.87 11.61 10.73 11.38C10.6 11.14 10.72 11.01 10.84 10.89C10.94 10.78 11.07 10.61 11.19 10.47C11.31 10.33 11.35 10.23 11.43 10.07C11.51 9.91 11.47 9.77 11.41 9.65C11.35 9.53 10.89 8.4 10.7 7.93C10.51 7.47 10.32 7.53 10.18 7.52C10.04 7.52 9.88 7.51 9.72 7.51C9.56 7.51 9.3 7.57 9.53 7.32Z" />
+      </svg>
+    </span>
+    <span class="whatsapp-float-label">Chat on WhatsApp</span>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-notification">Email copied to clipboard! 📋</div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
