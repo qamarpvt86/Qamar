@@ -511,6 +511,14 @@ const projectData = [
     desc: 'Ongoing technical operations, quick-enquiry form debugging, floating WhatsApp/call lead integrations, and zero-downtime production maintenance for a live B2B industrial equipment catalog.',
     tags: ['Live Production', 'Form Debugging', 'Maintenance', 'Lead Integration'],
     liveUrl: 'https://orchids.net.in'
+  },
+  {
+    num: '05',
+    title: 'SCROLL-DRIVEN CANVAS ENGINE',
+    category: 'HTML5 CANVAS • VANILLA JS • PERFORMANCE',
+    desc: 'Engineered a 60fps scroll-scrubbed frame sequence prototype using HTML5 Canvas, asynchronous image preloading with fallback handling, and requestAnimationFrame scroll synchronization.',
+    tags: ['HTML5 Canvas', 'Vanilla JS', 'Performance', 'Scroll Animation'],
+    liveUrl: 'https://try-portfolio-beige.vercel.app/'
   }
 ];
 
