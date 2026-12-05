@@ -417,17 +417,17 @@ if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
 }
 
 // Interactive Direct Message Form
-const contactForm = document.getElementById('contact-page-form');
-if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nameInput = document.getElementById('form-name');
-    const name = nameInput ? nameInput.value.trim() : '';
+// const contactForm = document.getElementById('contact-page-form');
+// if (contactForm) {
+//   contactForm.addEventListener('submit', (e) => {
+//     e.preventDefault();
+//     const nameInput = document.getElementById('form-name');
+//     const name = nameInput ? nameInput.value.trim() : '';
 
-    showToast(`Thank you ${name ? name : ''}! Your message has been sent. 🚀`);
-    contactForm.reset();
-  });
-}
+//     showToast(`Thank you ${name ? name : ''}! Your message has been sent. 🚀`);
+//     contactForm.reset();
+//   });
+// }
 
 // Interactive Skill Highlighting on Projects
 document.querySelectorAll('.skill-tag').forEach((tag) => {
@@ -473,7 +473,7 @@ document.querySelectorAll('a[href^="mailto:"]').forEach((mailLink) => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(email).then(() => {
         showToast(`Email copied: ${email} 📋`);
-      }).catch(() => {});
+      }).catch(() => { });
     }
   });
 });
@@ -531,7 +531,7 @@ function openProjectModal(index) {
   modalTitle.textContent = data.title;
   modalCategory.textContent = data.category;
   modalDesc.textContent = data.desc;
-  
+
   modalTags.innerHTML = '';
   data.tags.forEach((tag) => {
     const span = document.createElement('span');
